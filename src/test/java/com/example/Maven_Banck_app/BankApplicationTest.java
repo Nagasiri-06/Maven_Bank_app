@@ -1,3 +1,4 @@
+
 package com.example.Maven_Banck_app;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +39,7 @@ public class BankApplicationTest {
                 IllegalStateException.class,
                 () -> account.withdraw(1500.00)
         );
+
         assertEquals("Insufficient funds for withdrawal.", exception.getMessage());
         assertEquals(1000.00, account.getBalance(), 0.001);
     }
@@ -51,6 +53,7 @@ public class BankApplicationTest {
                 () -> assertThrows(IllegalArgumentException.class, () -> account.withdraw(0.00)),
                 () -> assertThrows(IllegalArgumentException.class, () -> account.withdraw(-100.00))
         );
+
         assertEquals(1000.00, account.getBalance(), 0.001);
     }
 
@@ -63,6 +66,5 @@ public class BankApplicationTest {
         account.withdraw(600.75);
 
         assertEquals(2000.00, account.getBalance(), 0.001);
- 
-}
+    }
 }
